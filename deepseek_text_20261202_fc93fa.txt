@@ -1,0 +1,13 @@
+
+### 8. `Appflow.md`
+```markdown
+# Application Flow
+
+1. **Landing Page:** The user sees a sleek, dark-mode UI. "Start Silent Ride."
+2. **The Simulation/Permission:** (During demo, we click a button to simulate 15 seconds of riding). The app requests mic and camera permission.
+3. **Processing State:** A waveform animation plays as the app packages the audio + frame and sends it to our Cloud Run backend.
+4. **The Reveal:** The screen transitions to the **Ghost Conductor Report**. 
+   - Big numerical score: "Crowd Stress: 8/10"
+   - Visual charts showing audio frequencies (simulated).
+   - A generated text paragraph from Gemini: *"Coach 4 is overwhelmed. The PA system is failing to cut through the noise. Recommend sending a security sweep to the next station."*
+5. **Route History:** A small timeline showing previous readings on the Pink Line.
