@@ -90,4 +90,4 @@ def test_gemini_request_shape():
     part = types.Part.from_bytes(data=b"RIFF", mime_type="audio/wav")
     assert cfg.response_schema is main.Report and part.inline_data.mime_type == "audio/wav"
     assert main.Report.model_validate_json(REPORT.model_dump_json()) == REPORT
-    assert types.HttpOptions(timeout=main.GEMINI_TIMEOUT_MS).timeout == 60_000
+    assert types.HttpOptions(api_version="v1beta", timeout=main.GEMINI_TIMEOUT_MS).timeout == 60_000

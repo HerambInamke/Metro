@@ -107,7 +107,8 @@ def configured() -> bool:
 
 @cache
 def client() -> genai.Client:
-    return genai.Client(http_options=types.HttpOptions(timeout=GEMINI_TIMEOUT_MS))
+    # v1beta: structured output (response_schema) has long been v1beta-first; the SDK now defaults to v1.
+    return genai.Client(http_options=types.HttpOptions(api_version="v1beta", timeout=GEMINI_TIMEOUT_MS))
 
 
 def ask_gemini(prompt: str, audio: bytes, audio_mime: str, image: bytes, image_mime: str) -> Report:
